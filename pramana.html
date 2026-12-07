@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragnosys Pramana | Institutional &amp; AI Maturity Assessment</title>
+<meta name="description" content="Pramana is a standalone diagnostic that assesses how an engineering institution actually functions across eight dimensions, by questionnaire and by automated AI evidence, and maps the result to a five-level maturity ladder with a roadmap to move up it.">
+<meta name="theme-color" content="#05343A">
+<meta property="og:title" content="Pragnosys Pramana: the measure of where you actually stand">
+<meta property="og:description" content="A standalone institutional and AI maturity assessment, with a questionnaire mode, an automated AI-evidence mode, and a roadmap to move up the maturity ladder.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305343A'/%3E%3Ccircle cx='10' cy='17' r='4' fill='%23FFC15E'/%3E%3Ccircle cx='22' cy='10' r='3' fill='%231FD1C4'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%231FD1C4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lagoon:#1FD1C4;
+  --lagoon-deep:#08908A;
+  --current:#05343A;
+  --deep:#062A2F;
+  --trench:#031B1F;
+  --glass:#E8F7F4;
+  --ink:#0A2B30;
+  --spark:#FFC15E;
+  --coral:#FF6B6B;
+  --violet:#8C7CF0;
+  --on-dark:#E6FBF8;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--text);font-size:1.1875rem;line-height:1.6;color:var(--ink);background:var(--glass)}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:4px}
+.contact :focus-visible{outline-color:#032327}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lagoon);color:#032327;padding:10px 16px;border-radius:8px;z-index:50;font-family:var(--display)}
+.skip:focus{left:8px}
+
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:clamp(72px,11vw,140px) clamp(20px,5vw,72px)}
+.sec.dark{background:var(--deep);color:var(--on-dark)}
+.sec.contact{background:var(--lagoon);color:#032327}
+h2{font-size:clamp(2.1rem,4.8vw,3.8rem);letter-spacing:-.035em;line-height:1.04;font-variation-settings:"wdth" 88;max-width:22ch}
+.lede{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:48rem;margin-top:1.2rem;opacity:.86}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--spark);margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--spark)}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(4,40,45,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--on-dark);font-family:var(--display)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.brand .sub{font-weight:600;font-size:.95rem;padding:3px 10px;border-radius:999px;background:rgba(31,209,196,.18);color:var(--lagoon);letter-spacing:0}
+.top nav ul{display:flex;gap:clamp(10px,1.8vw,20px);list-style:none;margin:0;padding:0;font-weight:500;font-size:.92rem}
+.top nav a{text-decoration:none;opacity:.85;padding:6px 2px}
+.top nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--lagoon);text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:980px){.top nav li.hide-sm{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:center;background:
+  radial-gradient(55% 55% at 85% 12%,rgba(31,209,196,.22),transparent 60%),
+  radial-gradient(50% 50% at 8% 92%,rgba(140,124,240,.16),transparent 60%),
+  var(--current);color:var(--on-dark);overflow:hidden}
+.hero-inner{position:relative;z-index:2;width:100%;display:grid;gap:clamp(20px,3.4vh,36px);padding:clamp(120px,16vh,170px) clamp(20px,5vw,72px) clamp(40px,6vh,64px)}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.97;letter-spacing:-.04em;font-variation-settings:"wdth" 84;font-weight:750}
+h1 .p{color:var(--spark)}
+.hero .sub{font-size:clamp(1.1rem,1.7vw,1.38rem);max-width:44rem;color:rgba(230,251,248,.88)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:1.02rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.primary{background:var(--lagoon);color:#032327}
+.btn.primary:hover{background:#4FE3D8}
+.btn.ghost{border-color:rgba(230,251,248,.45);color:var(--on-dark)}
+.btn.ghost:hover{background:rgba(230,251,248,.1)}
+.btn.small{min-height:40px;padding:7px 18px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:default}
+.stat-row{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,48px);margin-top:.4rem}
+.stat-row div b{display:block;font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--lagoon)}
+.stat-row div span{font-size:.92rem;opacity:.72}
+
+/* ---------- name / etymology ---------- */
+.etym{margin-top:2.6rem;border-top:2px solid var(--ink)}
+.etym-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,56px);align-items:center;padding:clamp(18px,2.4vw,28px) 0;border-bottom:1.5px solid rgba(10,43,48,.2)}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;color:var(--lagoon-deep);font-variation-settings:"wdth" 82}
+.gloss{max-width:34rem}
+.gloss strong{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.verdict{margin-top:clamp(36px,5vw,60px);font-family:var(--display);font-weight:650;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.15;letter-spacing:-.025em;max-width:30ch;font-variation-settings:"wdth" 90}
+.verdict span{display:block}
+.verdict .b{color:var(--lagoon-deep)}
+@media (max-width:760px){.etym-row{grid-template-columns:1fr}}
+
+/* ---------- gap-style cards ---------- */
+.gaps{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gaps li{padding:22px 22px 24px;border-radius:16px;background:rgba(10,43,48,.05);border-left:4px solid var(--spark)}
+.gaps h3{font-size:1.1rem;letter-spacing:-.01em}
+.gaps p{margin-top:.5rem;font-size:1.02rem;line-height:1.5;opacity:.88}
+
+/* ---------- two-mode comparison ---------- */
+.modes{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mode-card{padding:24px;border-radius:18px;background:rgba(230,251,248,.05);border:1.5px solid rgba(230,251,248,.16)}
+.mode-card h3{font-size:1.2rem}
+.mode-card .kv{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+.mode-card .kv li{padding-left:1.2rem;position:relative;font-size:.96rem;line-height:1.5;opacity:.9}
+.mode-card .kv li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--lagoon)}
+
+/* ---------- maturity ladder ---------- */
+.ladder{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(230,251,248,.12)}
+.rung:last-child{border-bottom:0}
+.rung .num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem;background:var(--deep);border:4px solid var(--c);color:var(--on-dark)}
+.rung h3{font-size:1.14rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rung h3 small{font-weight:500;font-size:.86rem;opacity:.65}
+.rung p{margin-top:.4rem;font-size:.98rem;line-height:1.5;opacity:.9;max-width:48rem}
+
+/* ---------- dimension cards ---------- */
+.dims{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dims li{padding:22px;border-radius:16px;background:#fff;border:1.5px solid rgba(10,43,48,.08);box-shadow:0 10px 30px -22px rgba(10,43,48,.5)}
+.dims .tag{display:inline-block;font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;color:var(--lagoon-deep);background:rgba(31,209,196,.12);padding:3px 9px;border-radius:999px;margin-bottom:9px}
+.dims h3{font-size:1.06rem;letter-spacing:-.01em}
+.dims p{margin-top:.45rem;font-size:.95rem;line-height:1.5;opacity:.86}
+
+/* ---------- assessment tool ---------- */
+.mode-toggle{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:rgba(10,43,48,.06);margin-top:2rem}
+.mode-btn{border:0;background:transparent;padding:10px 20px;border-radius:999px;font:600 .96rem var(--display);color:inherit;cursor:pointer;opacity:.65}
+.mode-btn[aria-pressed="true"]{background:var(--lagoon-deep);color:#fff;opacity:1}
+.assess-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(24px,3vw,48px);align-items:start;margin-top:2.2rem}
+.q-list{display:grid;gap:18px}
+.q-item{padding:16px 18px;border-radius:14px;background:#fff;border:1.5px solid rgba(10,43,48,.08)}
+.q-item label{display:block;font-family:var(--display);font-weight:600;font-size:.98rem;margin-bottom:6px}
+.q-item p{font-size:.92rem;opacity:.75;line-height:1.45;margin-bottom:10px}
+.q-item .row{display:flex;align-items:center;gap:12px}
+.q-item input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:26px;background:transparent}
+.q-item input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:rgba(10,43,48,.14)}
+.q-item input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(10,43,48,.14)}
+.q-item input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--lagoon-deep);border:3px solid #fff;box-shadow:0 0 0 2px var(--lagoon-deep)}
+.q-item input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--lagoon-deep);border:3px solid #fff;box-shadow:0 0 0 2px var(--lagoon-deep)}
+.q-item output{min-width:9.5rem;text-align:right;font-family:var(--display);font-weight:700;color:var(--lagoon-deep);font-size:.92rem}
+.q-item.auto{opacity:1}
+.q-item .evidence{font-size:.88rem;background:rgba(255,193,94,.12);border-left:3px solid var(--spark);padding:8px 12px;border-radius:8px;line-height:1.45}
+
+.readout{position:sticky;top:90px;border-radius:20px;background:#fff;border:1.5px solid rgba(10,43,48,.1);padding:clamp(20px,2.6vw,28px);box-shadow:0 10px 30px -22px rgba(10,43,48,.5)}
+.radar-wrap{width:100%;max-width:360px;margin:0 auto}
+.radar-wrap svg{width:100%;height:auto;display:block}
+.ring{fill:none;stroke:rgba(10,43,48,.12);stroke-width:1}
+.axis-line{stroke:rgba(10,43,48,.18);stroke-width:1}
+.axis-label{font:600 9.5px "Bricolage Grotesque",sans-serif;fill:var(--ink);opacity:.7}
+.radar-fill{fill:rgba(31,209,196,.3);stroke:var(--lagoon-deep);stroke-width:2;transition:all .25s ease}
+.radar-dot{fill:var(--lagoon-deep)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:1rem;justify-content:center}
+.score .n{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;color:var(--lagoon-deep);font-variant-numeric:tabular-nums}
+.score .band{font-family:var(--display);font-weight:700;font-size:1rem;padding:5px 14px;border-radius:999px;background:var(--glass)}
+.gapnote{margin-top:14px;font-size:.94rem;line-height:1.5;text-align:center}
+.gapnote b{color:var(--lagoon-deep)}
+.compare-note{margin-top:1.2rem;padding:12px 14px;border-radius:10px;background:rgba(140,124,240,.1);border-left:3px solid var(--violet);font-size:.9rem;line-height:1.5}
+@media (max-width:900px){.assess-grid{grid-template-columns:1fr}.readout{position:static}}
+
+/* ---------- roadmap / stages ---------- */
+.stages{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;counter-reset:stage}
+.stage{counter-increment:stage;padding:24px;border-radius:18px;background:rgba(230,251,248,.05);border:1.5px solid rgba(230,251,248,.14);border-top:4px solid var(--c)}
+.stage h3{font-size:1.1rem;letter-spacing:-.01em}
+.stage .dur{display:block;font-size:.82rem;opacity:.6;margin-top:3px;font-family:var(--display)}
+.stage ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.45rem}
+.stage li{padding-left:1.2rem;position:relative;font-size:.94rem;line-height:1.45;opacity:.9}
+.stage li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
+.stage .tools{margin-top:.8rem;font-size:.85rem;opacity:.65;font-style:italic}
+
+/* ---------- tools grid ---------- */
+.tools{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tools li{padding:22px;border-radius:16px;background:#fff;border:1.5px solid rgba(10,43,48,.08);box-shadow:0 10px 30px -22px rgba(10,43,48,.5)}
+.tools .tag{display:inline-block;font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;color:var(--lagoon-deep);background:rgba(31,209,196,.12);padding:3px 9px;border-radius:999px;margin-bottom:9px}
+.tools h3{font-size:1.06rem}
+.tools p{margin-top:.45rem;font-size:.95rem;line-height:1.5;opacity:.86}
+.tools .unlocks{margin-top:.6rem;font-size:.84rem;font-family:var(--display);font-weight:600;color:var(--lagoon-deep)}
+
+/* ---------- integration timeline ---------- */
+.itl{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.itl::before{content:"";position:absolute;top:18px;left:18px;right:18px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--spark),var(--lagoon))}
+.it{position:relative;padding-top:50px}
+.it .q{position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--glass);border:4px solid var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.8rem}
+.it h3{font-size:1.02rem}
+.it p{margin-top:.4rem;font-size:.92rem;line-height:1.5;opacity:.85}
+@media (max-width:860px){
+  .itl{grid-template-columns:1fr;gap:26px}
+  .itl::before{top:20px;bottom:20px;left:18px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,var(--spark),var(--lagoon))}
+  .it{padding-top:0;padding-left:56px}
+  .it .q{top:0;left:0}
+}
+
+/* ---------- contact ---------- */
+.contact h2{max-width:16ch}
+.cform{margin-top:2.4rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:50rem;font-family:var(--display)}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-weight:600;margin-bottom:6px}
+.cform input,.cform select,.cform textarea{width:100%;font:400 1.1rem var(--text);color:#032327;background:#E9FFFC;border:2px solid #032327;border-radius:12px;padding:12px 14px}
+.cform textarea{min-height:8rem;resize:vertical}
+.cform .btn{background:#032327;color:var(--lagoon);border-color:#032327;justify-self:start}
+.cform .btn:hover{background:#06454B}
+.status{grid-column:1/-1;font-family:var(--text);font-size:1.05rem;min-height:1.6rem}
+@media (max-width:620px){.cform{grid-template-columns:1fr}}
+
+footer{background:var(--trench);color:rgba(230,251,248,.75);padding:36px clamp(20px,5vw,72px);font-family:var(--display);font-size:.98rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--on-dark)}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#name">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Pragnosys home">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M22 10V22M22 10H12M22 22H12" stroke="#1FD1C4" stroke-width="1.6" fill="none" opacity=".6"/>
+      <circle cx="8" cy="15" r="3.6" fill="#FFC15E"/>
+      <circle cx="22" cy="10" r="3" fill="#1FD1C4"/>
+      <circle cx="22" cy="22" r="3" fill="#1FD1C4"/>
+      <circle cx="12" cy="10" r="2" fill="#1FD1C4"/>
+      <circle cx="12" cy="22" r="2" fill="#1FD1C4"/>
+    </svg>
+    Pragnosys <span class="sub">Pramana</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      <li class="hide-sm"><a href="#name">Name</a></li>
+      <li><a href="#model">Model</a></li>
+      <li class="hide-sm"><a href="#dimensions">Dimensions</a></li>
+      <li><a href="#assess">Take it</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li class="hide-sm"><a href="#integration">Integration</a></li>
+      <li><a href="yantra.html">Yantra</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-inner">
+    <div class="eyebrow">A standalone Pragnosys diagnostic</div>
+    <h1 id="h1"><span class="p">Pra</span>mana</h1>
+    <p class="sub">Before an institution can become AI-native, someone has to measure where it actually stands &mdash; not where leadership assumes it stands. Pramana assesses how the institution functions across eight dimensions, by questionnaire and by automated AI evidence, scores each against a five-level maturity ladder, and hands back a prioritized roadmap. It runs on its own today; it plugs into Yantra later.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#assess">Take the assessment</a>
+      <a class="btn ghost" href="#model">See the maturity model</a>
+    </div>
+    <div class="stat-row">
+      <div><b>8</b><span>dimensions assessed</span></div>
+      <div><b>5</b><span>maturity levels, L1 to L5</span></div>
+      <div><b>2</b><span>modes: questionnaire &amp; automated AI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NAME ================= -->
+<section class="sec" id="name" aria-labelledby="name-h">
+  <div class="wrap">
+    <h2 id="name-h">Why Pramana</h2>
+    <p class="lede">Classical Indian logic names several valid means of knowledge: direct perception, inference from evidence, and reliable testimony. This assessment deliberately uses two of them, on purpose, and triangulates them into one measure.</p>
+
+    <div class="etym">
+      <div class="etym-row">
+        <div class="word">Pramana</div>
+        <p class="gloss"><strong>Pramana (&#2346;&#2381;&#2352;&#2350;&#2366;&#2339;)</strong> is Sanskrit for a valid means of knowledge &mdash; the standard of measure used to establish what is actually true, as opposed to assumption, optimism, or hearsay.</p>
+      </div>
+      <div class="etym-row">
+        <div class="word">Two modes</div>
+        <p class="gloss"><strong>Testimony</strong> is what your people report in the questionnaire. <strong>Inference</strong> is what your systems' evidence implies in the automated scan. Pramana asks for both, because each one alone has a known blind spot.</p>
+      </div>
+    </div>
+
+    <p class="verdict">
+      <span>A self-report without evidence is a guess dressed up as data.</span>
+      <span class="b">Evidence without a model to interpret it is just a spreadsheet.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= PROPOSAL / WHY ================= -->
+<section class="sec dark" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="eyebrow">The use case</div>
+    <h2 id="why-h">Why institutions need this before, not after, an AI rollout</h2>
+    <p class="lede">Most AI initiatives in engineering institutions start with a vendor demo, not a baseline. That produces three predictable problems.</p>
+    <ul class="gaps">
+      <li><h3>Maturity is assumed, not measured</h3><p>Leadership believes the institution is "fairly digital" because the admissions portal works. Finance, HR, research, and governance are rarely checked with the same rigor.</p></li>
+      <li><h3>Self-report runs optimistic</h3><p>Department heads describe their own process in its best light. Without an evidence check, the roadmap gets built on the rosiest version of reality.</p></li>
+      <li><h3>Maturity is invisible across departments</h3><p>Admissions might be at Level 3 while Research is at Level 1 &mdash; but without a common scale, nobody can see the gap, let alone prioritize closing it.</p></li>
+      <li><h3>Pilots get funded, baselines don't</h3><p>It's easier to buy a chatbot than to measure whether the institution is ready to use it responsibly. Pramana is built to be the cheaper, earlier step.</p></li>
+    </ul>
+    <p class="lede" style="margin-top:2.2rem"><strong>The proposal:</strong> run Pramana as a standalone diagnostic &mdash; no platform purchase required &mdash; to produce one shared, evidence-checked picture of institutional and AI maturity, a prioritized gap list, and a roadmap. Keep it independent of any single vendor's platform today; connect it to Yantra's live data once (or if) that platform is adopted, so the one-time snapshot becomes a continuously updated score.</p>
+  </div>
+</section>
+
+<!-- ================= MODEL ================= -->
+<section class="sec" id="model" aria-labelledby="model-h">
+  <div class="wrap">
+    <h2 id="model-h">The assessment model</h2>
+    <p class="lede">Three parts: the dimensions being measured, the ladder they're measured against, and the two modes used to measure them.</p>
+
+    <h3 style="margin-top:2.4rem;font-size:clamp(1.3rem,2.2vw,1.7rem)">The five-level maturity ladder</h3>
+    <ul class="ladder">
+      <li class="rung"><span class="num" style="--c:#FFC15E">1</span><div><h3>Ad hoc <small>Manual, undocumented, reactive</small></h3><p>Processes run on paper, memory, and individual heroics. Nothing is written down; nothing is measured.</p></div></li>
+      <li class="rung"><span class="num" style="--c:#CDC77E">2</span><div><h3>Initial <small>Digitized, but isolated</small></h3><p>Point tools exist per department, but they don't talk to each other and nobody owns the data quality.</p></div></li>
+      <li class="rung"><span class="num" style="--c:#8CCB9E">3</span><div><h3>Defined <small>Standardized and visible</small></h3><p>The process is written down, consistently followed, and shows up on a dashboard someone actually checks.</p></div></li>
+      <li class="rung"><span class="num" style="--c:#4FCDB4">4</span><div><h3>Managed &amp; AI-assisted <small>Predictive, with guardrails</small></h3><p>AI copilots handle the routine cases under human approval; a named governance owner exists for each one.</p></div></li>
+      <li class="rung"><span class="num" style="--c:#1FD1C4">5</span><div><h3>Optimized / AI-native <small>Orchestrated, continuously improved</small></h3><p>Agents chain across modules, low-risk actions run autonomously, and the institution re-measures itself on a schedule.</p></div></li>
+    </ul>
+
+    <h3 style="margin-top:3rem;font-size:clamp(1.3rem,2.2vw,1.7rem)">Two assessment modes</h3>
+    <ul class="modes">
+      <li class="mode-card">
+        <h3>Questionnaire (testimony)</h3>
+        <p style="margin-top:.6rem;opacity:.85">A short, structured self-assessment answered by leadership, department heads, and staff.</p>
+        <ul class="kv">
+          <li>Fast to run, no system access required.</li>
+          <li>Captures context evidence can't: intent, morale, politics.</li>
+          <li>Known bias: respondents tend to rate their own area higher than the evidence supports.</li>
+        </ul>
+      </li>
+      <li class="mode-card">
+        <h3>Automated AI scan (inference)</h3>
+        <p style="margin-top:.6rem;opacity:.85">Reads system logs, document formats, and process artifacts to infer a score directly, with no self-report involved.</p>
+        <ul class="kv">
+          <li>Requires at least read access to one or more systems of record.</li>
+          <li>Removes respondent optimism from the score.</li>
+          <li>Standalone today this runs on a sample evidence pack; once connected to Yantra, it runs continuously on live data.</li>
+        </ul>
+      </li>
+    </ul>
+    <p class="lede" style="margin-top:1.6rem">The composite score Pramana reports is <strong>both</strong> modes, shown side by side on purpose &mdash; the gap between them is itself a finding.</p>
+  </div>
+</section>
+
+<!-- ================= DIMENSIONS ================= -->
+<section class="sec dark" id="dimensions" aria-labelledby="dim-h">
+  <div class="wrap">
+    <h2 id="dim-h">Eight dimensions, one scale</h2>
+    <p class="lede">Each dimension is scored 1&ndash;5 on the same ladder above, so an institution can see exactly where the gap is, not just that one exists.</p>
+    <ul class="dims">
+      <li><span class="tag">Admissions</span><h3>Admissions &amp; Onboarding</h3><p>How consistently applications, document checks, and seat allotment run through one system rather than parallel manual effort.</p></li>
+      <li><span class="tag">Academics</span><h3>Academics, Attendance &amp; Assessment</h3><p>How digitized and connected curriculum delivery, attendance, and exam results actually are, department by department.</p></li>
+      <li><span class="tag">Finance</span><h3>Finance, Auditing &amp; Grants</h3><p>Whether fees, grants, and audit trails reconcile automatically, or get discovered as a surprise at year-end.</p></li>
+      <li><span class="tag">Careers</span><h3>Placements &amp; Industry Partnerships</h3><p>Whether placement and partner data lives in a system that ranks and tracks, or in a shared spreadsheet.</p></li>
+      <li><span class="tag">People</span><h3>HR &amp; Faculty Management</h3><p>Whether workload, appraisal, and attrition risk are visible continuously, or reconstructed once a year.</p></li>
+      <li><span class="tag">Campus</span><h3>Facilities, Student Life &amp; Compliance</h3><p>Whether hostel, library, and grievance processes are tracked to resolution, or logged in a physical register.</p></li>
+      <li><span class="tag">Research</span><h3>Research &amp; Innovation</h3><p>Whether grant and collaborator discovery is systematic, or dependent on who happens to know whom.</p></li>
+      <li><span class="tag">Governance</span><h3>Governance, Data &amp; AI Culture</h3><p>Whether there's a written AI/data policy, a named owner, and real staff training &mdash; the dimension every other one depends on.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TAKE THE ASSESSMENT ================= -->
+<section class="sec" id="assess" aria-labelledby="assess-h">
+  <div class="wrap">
+    <h2 id="assess-h">Take the assessment</h2>
+    <p class="lede">This is a working mock: move the sliders (questionnaire mode) or inspect the sample evidence (automated mode) and watch the radar and the score update. Nothing you enter leaves your browser.</p>
+
+    <div class="mode-toggle" role="group" aria-label="Assessment mode">
+      <button class="mode-btn" id="modeQ" type="button" aria-pressed="true">Questionnaire</button>
+      <button class="mode-btn" id="modeA" type="button" aria-pressed="false">Automated AI scan (preview)</button>
+    </div>
+
+    <div class="assess-grid">
+      <div class="q-list" id="qList" aria-live="polite"></div>
+
+      <div class="readout">
+        <div class="radar-wrap">
+          <svg viewBox="0 0 360 360" role="img" aria-label="Maturity radar across eight dimensions">
+            <polygon class="ring" points="180.0,152.0 199.8,160.2 208.0,180.0 199.8,199.8 180.0,208.0 160.2,199.8 152.0,180.0 160.2,160.2"></polygon>
+            <polygon class="ring" points="180.0,124.0 219.6,140.4 236.0,180.0 219.6,219.6 180.0,236.0 140.4,219.6 124.0,180.0 140.4,140.4"></polygon>
+            <polygon class="ring" points="180.0,96.0 239.4,120.6 264.0,180.0 239.4,239.4 180.0,264.0 120.6,239.4 96.0,180.0 120.6,120.6"></polygon>
+            <polygon class="ring" points="180.0,68.0 259.2,100.8 292.0,180.0 259.2,259.2 180.0,292.0 100.8,259.2 68.0,180.0 100.8,100.8"></polygon>
+            <polygon class="ring" points="180.0,40.0 279.0,81.0 320.0,180.0 279.0,279.0 180.0,320.0 81.0,279.0 40.0,180.0 81.0,81.0"></polygon>
+            <line class="axis-line" x1="180" y1="180" x2="180.0" y2="40.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="279.0" y2="81.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="320.0" y2="180.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="279.0" y2="279.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="180.0" y2="320.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="81.0" y2="279.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="40.0" y2="180.0"></line>
+            <line class="axis-line" x1="180" y1="180" x2="81.0" y2="81.0"></line>
+            <text class="axis-label" x="180.0" y="14.0" text-anchor="middle">Admissions</text>
+            <text class="axis-label" x="297.4" y="62.6" text-anchor="start">Academics</text>
+            <text class="axis-label" x="346.0" y="180.0" text-anchor="start">Finance</text>
+            <text class="axis-label" x="297.4" y="301.4" text-anchor="start">Placements</text>
+            <text class="axis-label" x="180.0" y="346.0" text-anchor="middle">HR &amp; Faculty</text>
+            <text class="axis-label" x="62.6" y="301.4" text-anchor="end">Facilities</text>
+            <text class="axis-label" x="14.0" y="180.0" text-anchor="end">Research</text>
+            <text class="axis-label" x="62.6" y="62.6" text-anchor="end">Governance</text>
+            <polygon class="radar-fill" id="radarFill" points=""></polygon>
+            <circle class="radar-dot" id="rv0" r="4"></circle>
+            <circle class="radar-dot" id="rv1" r="4"></circle>
+            <circle class="radar-dot" id="rv2" r="4"></circle>
+            <circle class="radar-dot" id="rv3" r="4"></circle>
+            <circle class="radar-dot" id="rv4" r="4"></circle>
+            <circle class="radar-dot" id="rv5" r="4"></circle>
+            <circle class="radar-dot" id="rv6" r="4"></circle>
+            <circle class="radar-dot" id="rv7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="score">
+          <span class="n" id="scoreN">2.3</span><span class="band" id="scoreBand">Initial</span>
+        </div>
+        <p class="gapnote" id="gapNote"></p>
+        <p class="compare-note" id="compareNote">Switch modes to compare: self-reported scores typically run higher than what the automated evidence shows &mdash; that gap is usually the size of leadership's blind spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="sec dark" id="roadmap" aria-labelledby="roadmap-h">
+  <div class="wrap">
+    <h2 id="roadmap-h">Moving the organization up the ladder</h2>
+    <p class="lede">A comprehensive measure is only useful if it comes with a next step. Each transition below has its own focus, actions, and timeframe &mdash; skipping one usually means redoing it later.</p>
+    <ul class="stages">
+      <li class="stage" style="--c:#FFC15E"><h3>L1 &rarr; L2: stop losing data<span class="dur">Typically 2&ndash;4 months</span></h3>
+        <ul>
+          <li>Pick the 2&ndash;3 highest-volume manual processes per dimension and move them to one digital system of record.</li>
+          <li>Appoint one named owner per dimension.</li>
+          <li>Start capturing basic volume and error counts &mdash; even in a spreadsheet.</li>
+        </ul>
+        <p class="tools">Tools: forms and shared drives with access control, a basic student information system.</p>
+      </li>
+      <li class="stage" style="--c:#8CCB9E"><h3>L2 &rarr; L3: make it repeatable<span class="dur">Typically 4&ndash;6 months</span></h3>
+        <ul>
+          <li>Write down the standard process for each function; stop relying on institutional memory.</li>
+          <li>Connect the point systems into one data layer, or at least consistent exports.</li>
+          <li>Publish a monthly dashboard per dimension; re-run Pramana to confirm the move.</li>
+        </ul>
+        <p class="tools">Tools: a unified SIS/ERP (or a Yantra Starter rollout), BI dashboards, OCR for the highest-volume paper process.</p>
+      </li>
+      <li class="stage" style="--c:#4FCDB4"><h3>L3 &rarr; L4: let the system notice<span class="dur">Typically 6&ndash;9 months</span></h3>
+        <ul>
+          <li>Turn on 2&ndash;3 AI copilots (document verification, resume matching, anomaly detection) behind human approval.</li>
+          <li>Publish a written AI usage and governance charter before scaling further.</li>
+          <li>Train department champions &mdash; this is where a VidyAI Faculty Academy track fits.</li>
+        </ul>
+        <p class="tools">Tools: Yantra Partner modules, Document AI/OCR, predictive risk models, a named AI governance board.</p>
+      </li>
+      <li class="stage" style="--c:#1FD1C4"><h3>L4 &rarr; L5: let it act, inside guardrails<span class="dur">Ongoing</span></h3>
+        <ul>
+          <li>Introduce an Orchestrator to chain agents across modules, not just within one.</li>
+          <li>Move low-risk actions to full autonomy; keep high-risk ones escalating to a named human.</li>
+          <li>Re-run Pramana quarterly and feed the score directly into governance-board reviews.</li>
+        </ul>
+        <p class="tools">Tools: Yantra's Agentic AI Orchestration layer, Analytics &amp; AI Studio, a standing AI governance board.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TOOLS & ACTIONS ================= -->
+<section class="sec" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <h2 id="tools-h">Tools and actions to accomplish it</h2>
+    <p class="lede">Grouped by what they unlock, not by vendor &mdash; so the list stays useful whether or not Yantra is the eventual platform.</p>
+    <ul class="tools">
+      <li><span class="tag">People</span><h3>Survey &amp; stakeholder input</h3><p>Structured interview guides, short pulse-surveys, and focus groups across leadership, faculty, and students.</p><p class="unlocks">Unlocks: the questionnaire mode, and ongoing recalibration</p></li>
+      <li><span class="tag">Data</span><h3>Data &amp; analytics</h3><p>One system of record per dimension, a BI dashboard, and a basic data-quality scanner to catch missing or duplicate records.</p><p class="unlocks">Unlocks: L1 &rarr; L2 &rarr; L3</p></li>
+      <li><span class="tag">AI</span><h3>AI &amp; document processing</h3><p>OCR/Document AI, predictive risk models, resume-to-role matching, and conversational copilots for routine queries.</p><p class="unlocks">Unlocks: L3 &rarr; L4</p></li>
+      <li><span class="tag">Governance</span><h3>Governance &amp; change management</h3><p>A written AI/data-usage policy, a named AI governance board, a staff AI academy, and an incident log.</p><p class="unlocks">Unlocks: required before L4, and every level above it</p></li>
+      <li><span class="tag">Orchestration</span><h3>Orchestration &amp; integration</h3><p>An orchestrator layer chaining agents across modules, an API/export pipeline into a central data core, and a scheduled re-assessment.</p><p class="unlocks">Unlocks: L4 &rarr; L5</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= INTEGRATION PATHWAY ================= -->
+<section class="sec dark" id="integration" aria-labelledby="int-h">
+  <div class="wrap">
+    <h2 id="int-h">Standalone today, integrated later</h2>
+    <p class="lede">Pramana is deliberately not wired into Yantra yet. An institution can run it before committing to any platform. Here is the path when it's ready to connect.</p>
+    <ul class="itl">
+      <li class="it"><span class="q" style="--c:#FFC15E">0</span><h3>Standalone (now)</h3><p>Questionnaire plus a sample automated-evidence preview. No platform purchase, no system access required.</p></li>
+      <li class="it"><span class="q" style="--c:#8CCB9E">1</span><h3>Export</h3><p>Results export as structured data, ready to feed into any analytics tool &mdash; including Yantra's Analytics &amp; AI Studio.</p></li>
+      <li class="it"><span class="q" style="--c:#4FCDB4">2</span><h3>Embedded</h3><p>Pramana becomes a native module: admins re-run it from the Yantra console; students and faculty get short pulse-surveys through the portal.</p></li>
+      <li class="it"><span class="q" style="--c:#1FD1C4">3</span><h3>Continuous</h3><p>The automated mode stops being a preview and reads live signals from Yantra's data core, re-scoring every quarter automatically. This supersedes the single-slider Readiness Index used in VidyAI today.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Run Pramana on your institution.</h2>
+    <p class="lede">Tell us where to start. We'll reply with a short plan for running the questionnaire, the automated scan, or both.</p>
+    <form class="cform" id="cform" novalidate>
+      <div><label for="cn">Your name</label><input id="cn" name="name" autocomplete="name"></div>
+      <div><label for="ci">Institution</label><input id="ci" name="institution" autocomplete="organization"></div>
+      <div><label for="cr">Your role</label><input id="cr" name="role" placeholder="e.g. Principal, IQAC coordinator"></div>
+      <div><label for="cf">Start with</label>
+        <select id="cf" name="focus">
+          <option>Questionnaire only</option>
+          <option>Automated AI scan (needs system access)</option>
+          <option>Both, run side by side</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="full"><label for="cm">What's your rough guess at your current maturity level, and why?</label><textarea id="cm" name="message"></textarea></div>
+      <button class="btn" type="submit">Draft my email</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html">Pragnosys Pramana</a>
+    <span>The measure of where you actually stand.</span>
+    <span>&copy; <span id="yr">2026</span> Pragnosys</span>
+  </div>
+</footer>
+
+<script>
+const CONTACT_EMAIL = "hello@pragnosys.com";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const LEVEL_NAMES = ["", "Ad hoc", "Initial", "Defined", "Managed & AI-assisted", "Optimized / AI-native"];
+
+const DIMS = [
+  { id:"adm", label:"Admissions & Onboarding", q:"Applications, document checks, and seat allotment run through one system most staff actually use \u2014 not parallel spreadsheets and phone calls.", qv:3, av:2, evidence:"68% of applications had digitally uploaded documents; verification was still manual spot-checks, no OCR in production." },
+  { id:"acad", label:"Academics, Attendance & Assessment", q:"Attendance, timetables, and course content are tracked digitally across departments, with results appearing automatically, not re-typed.", qv:3, av:3, evidence:"Attendance captured digitally in 4 of 6 departments; timetable clashes are still resolved on a manual spreadsheet." },
+  { id:"fin", label:"Finance, Auditing & Grants", q:"Fee collection, vendor payments, and audit trails reconcile in one ledger, with anomalies flagged automatically, not discovered at year-end.", qv:2, av:2, evidence:"Finance ledger is digitized; reconciliation is a monthly manual export, no anomaly detection in place yet." },
+  { id:"plc", label:"Placements & Industry Partnerships", q:"Company drives, resume shortlisting, and offer tracking run through a system that ranks fit, not a shared spreadsheet.", qv:3, av:2, evidence:"Placement records are digitized; shortlisting is still done manually against each job description." },
+  { id:"hr", label:"HR & Faculty Management", q:"Faculty workload, appraisal, and attrition risk are visible on a live dashboard, not assembled once a year for a review.", qv:2, av:2, evidence:"Workload data exists in HR records; no workload dashboard or attrition-risk scoring currently exists." },
+  { id:"fac", label:"Facilities, Student Life & Compliance", q:"Hostel, library, and maintenance requests are logged and tracked to resolution, with grievances triaged, not dropped in a box.", qv:2, av:2, evidence:"A ticketing tool exists for 2 of 5 facility types; grievance intake is still a physical register." },
+  { id:"res", label:"Research & Innovation", q:"Grant opportunities, collaborators, and prior-art checks are discovered systematically, not through word of mouth.", qv:2, av:1, evidence:"No shared system for tracking grant calls or collaborator interests; coordination happens over email." },
+  { id:"gov", label:"Governance, Data & AI Culture", q:"There is a written AI/data-usage policy, a named owner for AI decisions, and staff have had some structured AI training.", qv:1, av:1, evidence:"No written AI usage policy found; fewer than 10% of staff have had any structured AI training." }
+];
+
+const cx=180, cy=180, maxR=140;
+const angles = DIMS.map((_,i)=>-90 + i*(360/DIMS.length));
+function pt(angleDeg, r){
+  const a = angleDeg * Math.PI/180;
+  return [ (cx + r*Math.cos(a)).toFixed(1), (cy + r*Math.sin(a)).toFixed(1) ];
+}
+
+let mode = "q"; // "q" or "a"
+
+function currentValues(){
+  return DIMS.map(d => mode==="q" ? d.qv : d.av);
+}
+
+function render(){
+  const values = currentValues();
+  const pts = values.map((v,i)=>{
+    const r = (v/5)*maxR;
+    return pt(angles[i], r);
+  });
+  document.getElementById("radarFill").setAttribute("points", pts.map(p=>p.join(",")).join(" "));
+  pts.forEach((p,i)=>{
+    const c = document.getElementById("rv"+i);
+    c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]);
+  });
+  const avg = values.reduce((a,b)=>a+b,0)/values.length;
+  document.getElementById("scoreN").textContent = avg.toFixed(1);
+  document.getElementById("scoreBand").textContent = LEVEL_NAMES[Math.max(1,Math.round(avg))];
+
+  const ranked = DIMS.map((d,i)=>({label:d.label, v:values[i]})).sort((a,b)=>a.v-b.v);
+  const gaps = ranked.slice(0,2).map(r=>r.label+" (L"+r.v+")").join(", ");
+  document.getElementById("gapNote").innerHTML = "<b>Priority gaps to close first:</b> "+gaps+".";
+}
+
+function buildQuestionnaire(){
+  const list = document.getElementById("qList");
+  list.innerHTML = "";
+  DIMS.forEach((d,i)=>{
+    const item = document.createElement("div");
+    item.className = "q-item";
+    if(mode==="q"){
+      item.innerHTML =
+        '<label for="s_'+d.id+'">'+d.label+'</label>'+
+        '<p>'+d.q+'</p>'+
+        '<div class="row"><input type="range" min="1" max="5" step="1" value="'+d.qv+'" id="s_'+d.id+'">'+
+        '<output id="o_'+d.id+'">L'+d.qv+' \u2014 '+LEVEL_NAMES[d.qv]+'</output></div>';
+    } else {
+      item.innerHTML =
+        '<label>'+d.label+'</label>'+
+        '<p class="evidence"><b>AI evidence (sample):</b> '+d.evidence+'</p>'+
+        '<div class="row" style="justify-content:flex-end"><output>L'+d.av+' \u2014 '+LEVEL_NAMES[d.av]+'</output></div>';
+    }
+    list.appendChild(item);
+  });
+  if(mode==="q"){
+    DIMS.forEach(d=>{
+      const input = document.getElementById("s_"+d.id);
+      input.addEventListener("input", ()=>{
+        d.qv = +input.value;
+        document.getElementById("o_"+d.id).textContent = "L"+d.qv+" \u2014 "+LEVEL_NAMES[d.qv];
+        render();
+      });
+    });
+  }
+}
+
+document.getElementById("modeQ").addEventListener("click", ()=>{
+  mode="q";
+  document.getElementById("modeQ").setAttribute("aria-pressed","true");
+  document.getElementById("modeA").setAttribute("aria-pressed","false");
+  buildQuestionnaire(); render();
+});
+document.getElementById("modeA").addEventListener("click", ()=>{
+  mode="a";
+  document.getElementById("modeA").setAttribute("aria-pressed","true");
+  document.getElementById("modeQ").setAttribute("aria-pressed","false");
+  buildQuestionnaire(); render();
+});
+
+buildQuestionnaire();
+render();
+
+/* ============ Contact ============ */
+document.getElementById("cform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=document.getElementById("cn").value.trim();
+  const inst=document.getElementById("ci").value.trim();
+  const role=document.getElementById("cr").value.trim();
+  const f=document.getElementById("cf").value;
+  const m=document.getElementById("cm").value.trim();
+  const body="Hello Pragnosys Pramana,\n\n"+(m||"We would like to run an institutional and AI maturity assessment.")+
+    "\n\nInstitution: "+(inst||"(not provided)")+
+    "\nRole: "+(role||"(not provided)")+
+    "\nStart with: "+f+"\n"+(n?"\u2014 "+n:"");
+  window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Pramana assessment for our institution")+"&body="+encodeURIComponent(body);
+  document.getElementById("status").textContent="Your email app should open with the draft. If it does not, write to "+CONTACT_EMAIL+".";
+});
+</script>
+</body>
+</html>
