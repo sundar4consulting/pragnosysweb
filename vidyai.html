@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragnosys VidyAI | AI culture for engineering institutions</title>
+<meta name="description" content="VidyAI is Pragnosys's model for helping engineering colleges and universities build a durable AI culture: faculty, curriculum, infrastructure, research and governance, not just one elective.">
+<meta name="theme-color" content="#05343A">
+<meta property="og:title" content="Pragnosys VidyAI: AI culture, engineered into institutions">
+<meta property="og:description" content="A model and partnership track for transforming engineering institutions into AI-native ones.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305343A'/%3E%3Ccircle cx='10' cy='17' r='4' fill='%23FFC15E'/%3E%3Ccircle cx='22' cy='10' r='3' fill='%231FD1C4'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%231FD1C4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lagoon:#1FD1C4;
+  --lagoon-deep:#08908A;
+  --current:#05343A;
+  --deep:#062A2F;
+  --trench:#031B1F;
+  --glass:#E8F7F4;
+  --ink:#0A2B30;
+  --spark:#FFC15E;
+  --on-dark:#E6FBF8;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--text);font-size:1.1875rem;line-height:1.6;color:var(--ink);background:var(--glass)}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:4px}
+.contact :focus-visible{outline-color:#032327}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lagoon);color:#032327;padding:10px 16px;border-radius:8px;z-index:50;font-family:var(--display)}
+.skip:focus{left:8px}
+
+.wrap{max-width:1180px;margin:0 auto}
+.sec{padding:clamp(72px,11vw,140px) clamp(20px,5vw,72px)}
+.sec.dark{background:var(--deep);color:var(--on-dark)}
+.sec.contact{background:var(--lagoon);color:#032327}
+h2{font-size:clamp(2.1rem,4.8vw,3.8rem);letter-spacing:-.035em;line-height:1.04;font-variation-settings:"wdth" 88;max-width:20ch}
+.lede{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:46rem;margin-top:1.2rem;opacity:.86}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--spark);margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--spark)}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(4,40,45,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--on-dark);font-family:var(--display)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.brand .sub{font-weight:600;font-size:.98rem;padding:3px 10px;border-radius:999px;background:rgba(31,209,196,.18);color:var(--lagoon);letter-spacing:0}
+.top nav ul{display:flex;gap:clamp(12px,2vw,26px);list-style:none;margin:0;padding:0;font-weight:500;font-size:.98rem}
+.top nav a{text-decoration:none;opacity:.85;padding:6px 2px}
+.top nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--lagoon);text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:760px){.top nav li.hide-sm{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:center;background:
+  radial-gradient(60% 60% at 80% 10%,rgba(31,209,196,.22),transparent 60%),
+  radial-gradient(50% 50% at 10% 90%,rgba(255,193,94,.14),transparent 60%),
+  var(--current);color:var(--on-dark);overflow:hidden}
+.hero-inner{position:relative;z-index:2;width:100%;display:grid;gap:clamp(20px,3.4vh,36px);padding:clamp(120px,16vh,170px) clamp(20px,5vw,72px) clamp(40px,6vh,64px)}
+h1{font-size:clamp(3rem,10vw,7.4rem);line-height:.95;letter-spacing:-.04em;font-variation-settings:"wdth" 84;font-weight:750}
+h1 .v{color:var(--spark)}
+h1 .ai{color:var(--lagoon)}
+.hero .sub{font-size:clamp(1.1rem,1.7vw,1.38rem);max-width:40rem;color:rgba(230,251,248,.88)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:1.02rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.primary{background:var(--lagoon);color:#032327}
+.btn.primary:hover{background:#4FE3D8}
+.btn.ghost{border-color:rgba(230,251,248,.45);color:var(--on-dark)}
+.btn.ghost:hover{background:rgba(230,251,248,.1)}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.96rem}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* ---------- name / etymology ---------- */
+.etym{margin-top:2.6rem;border-top:2px solid var(--ink)}
+.etym-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,56px);align-items:center;padding:clamp(18px,2.4vw,28px) 0;border-bottom:1.5px solid rgba(10,43,48,.2)}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;color:var(--lagoon-deep);font-variation-settings:"wdth" 82}
+.gloss{max-width:34rem}
+.gloss strong{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.verdict{margin-top:clamp(36px,5vw,60px);font-family:var(--display);font-weight:650;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.15;letter-spacing:-.025em;max-width:28ch;font-variation-settings:"wdth" 90}
+.verdict span{display:block}
+.verdict .b{color:var(--lagoon-deep)}
+@media (max-width:760px){.etym-row{grid-template-columns:1fr}}
+
+/* ---------- gap grid ---------- */
+.gaps{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gaps li{padding:22px 22px 24px;border-radius:16px;background:rgba(10,43,48,.05);border-left:4px solid var(--spark)}
+.gaps h3{font-size:1.1rem;letter-spacing:-.01em}
+.gaps p{margin-top:.5rem;font-size:1.02rem;line-height:1.5;opacity:.88}
+
+/* ---------- phase steps ---------- */
+.steps{list-style:none;margin:3.2rem 0 0;padding:0;display:grid;gap:22px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;position:relative;padding-bottom:4px}
+.step::before{content:"";position:absolute;left:25px;top:52px;bottom:-22px;width:3px;background:rgba(230,251,248,.18)}
+.step:last-child::before{display:none}
+.dot{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--deep);border:4px solid var(--c);font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--on-dark)}
+.step h3{font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.step h3 small{font-weight:500;font-size:.9rem;opacity:.65}
+.step p{margin-top:.5rem;font-size:1.05rem;line-height:1.55;opacity:.92;max-width:52rem}
+
+/* ---------- pillars ---------- */
+.pillars{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.pillars li{padding:24px;border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(10,43,48,.08) inset,0 10px 30px -22px rgba(10,43,48,.5);border:1.5px solid rgba(10,43,48,.08)}
+.pillars .num{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--lagoon-deep);letter-spacing:.04em}
+.pillars h3{font-size:1.14rem;margin-top:.4rem;letter-spacing:-.015em}
+.pillars p{margin-top:.5rem;font-size:1rem;line-height:1.5;opacity:.86}
+
+/* ---------- bench (tiers / tabs) ---------- */
+.bench{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:3rem;align-items:start}
+.tabs{display:grid;gap:10px}
+.tab{text-align:left;padding:18px 20px;border-radius:14px;border:1.5px solid rgba(230,251,248,.18);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.tab strong{display:block;font-family:var(--display);font-size:1.12rem;line-height:1.2;letter-spacing:-.01em}
+.tab span{display:block;margin-top:4px;font-size:.95rem;opacity:.75;line-height:1.4}
+.tab:hover{border-color:rgba(31,209,196,.7)}
+.tab[aria-selected="true"]{background:var(--lagoon);border-color:var(--lagoon);color:#032327}
+.tab[aria-selected="true"] span{opacity:.85}
+.panel{border-radius:22px;border:1.5px solid rgba(230,251,248,.16);background:rgba(230,251,248,.045);padding:clamp(20px,3vw,40px)}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15}
+.panel > p{margin-top:.9rem;max-width:42rem;opacity:.9}
+.kv{margin:1.3rem 0 0;padding:0;list-style:none;display:grid;gap:.75rem;max-width:44rem}
+.kv li{padding-left:1.3rem;position:relative;font-size:1.02rem;line-height:1.5}
+.kv li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--lagoon)}
+.kv b{color:var(--lagoon);font-family:var(--display);font-weight:600}
+@media (max-width:860px){.bench{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}}
+
+/* ---------- roles ---------- */
+.roles{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.roles li{padding:22px;border-radius:16px;background:rgba(10,43,48,.05);border-top:4px solid var(--lagoon-deep)}
+.roles h3{font-size:1.08rem}
+.roles p{margin-top:.5rem;font-size:.98rem;line-height:1.5;opacity:.85}
+
+/* ---------- readiness calculator ---------- */
+.calc{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.sliders{display:grid;gap:18px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-family:var(--display);margin-bottom:4px;font-size:.98rem}
+.sl small{display:block;font-weight:400;opacity:.7;margin-top:2px;font-family:var(--text);font-size:.92rem}
+.sl output{font-weight:700;color:var(--lagoon-deep);font-variant-numeric:tabular-nums}
+.plain{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+.plain::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:rgba(10,43,48,.16)}
+.plain::-moz-range-track{height:6px;border-radius:6px;background:rgba(10,43,48,.16)}
+.plain::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--lagoon-deep);border:3px solid #fff;box-shadow:0 0 0 2px var(--lagoon-deep)}
+.plain::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--lagoon-deep);border:3px solid #fff;box-shadow:0 0 0 2px var(--lagoon-deep)}
+.plain:focus-visible{outline:none}
+.plain:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(8,144,138,.5)}
+.readout{border-radius:20px;background:#fff;border:1.5px solid rgba(10,43,48,.1);padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px -22px rgba(10,43,48,.5)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .n{font-size:clamp(2.6rem,6vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--lagoon-deep);font-variant-numeric:tabular-nums}
+.score .band{font-family:var(--display);font-weight:700;font-size:1.15rem;padding:6px 16px;border-radius:999px;background:var(--glass)}
+.bar{position:relative;height:14px;border-radius:99px;background:rgba(10,43,48,.1);margin:20px 0 6px}
+.bar .fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--spark),var(--lagoon));width:0%}
+.bar-key{display:flex;justify-content:space-between;font-size:.84rem;opacity:.65;font-family:var(--display)}
+.rec{margin-top:16px;font-family:var(--text);font-size:1.08rem;line-height:1.5}
+.rec strong{color:var(--lagoon-deep)}
+.note{margin-top:14px;font-size:.92rem;opacity:.65;font-style:italic}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.timeline::before{content:"";position:absolute;top:18px;left:18px;right:18px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--spark),var(--lagoon))}
+.tl{position:relative;padding-top:50px}
+.tl .q{position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--glass);border:4px solid var(--c);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.82rem}
+.tl h3{font-size:1.05rem;letter-spacing:-.01em}
+.tl p{margin-top:.4rem;font-size:.96rem;line-height:1.5;opacity:.85}
+@media (max-width:860px){
+  .timeline{grid-template-columns:1fr;gap:26px}
+  .timeline::before{top:20px;bottom:20px;left:18px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,var(--spark),var(--lagoon))}
+  .tl{padding-top:0;padding-left:56px}
+  .tl .q{top:0;left:0}
+}
+
+/* ---------- KPI grid ---------- */
+.kpis{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kpis li{padding:18px 20px;border-radius:14px;background:rgba(230,251,248,.07);border-left:4px solid var(--lagoon);font-size:.98rem;line-height:1.5}
+.kpis b{display:block;font-family:var(--display);color:var(--lagoon);margin-bottom:3px}
+
+/* ---------- contact ---------- */
+.contact h2{max-width:16ch}
+.cform{margin-top:2.4rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:50rem;font-family:var(--display)}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-weight:600;margin-bottom:6px}
+.cform input,.cform select,.cform textarea{width:100%;font:400 1.1rem var(--text);color:#032327;background:#E9FFFC;border:2px solid #032327;border-radius:12px;padding:12px 14px}
+.cform textarea{min-height:8rem;resize:vertical}
+.cform .btn{background:#032327;color:var(--lagoon);border-color:#032327;justify-self:start}
+.cform .btn:hover{background:#06454B}
+.status{grid-column:1/-1;font-family:var(--text);font-size:1.05rem;min-height:1.6rem}
+@media (max-width:620px){.cform{grid-template-columns:1fr}}
+
+footer{background:var(--trench);color:rgba(230,251,248,.75);padding:36px clamp(20px,5vw,72px);font-family:var(--display);font-size:.98rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--on-dark)}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#name">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Pragnosys home">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M22 10V22M22 10H12M22 22H12" stroke="#1FD1C4" stroke-width="1.6" fill="none" opacity=".6"/>
+      <circle cx="8" cy="15" r="3.6" fill="#FFC15E"/>
+      <circle cx="22" cy="10" r="3" fill="#1FD1C4"/>
+      <circle cx="22" cy="22" r="3" fill="#1FD1C4"/>
+      <circle cx="12" cy="10" r="2" fill="#1FD1C4"/>
+      <circle cx="12" cy="22" r="2" fill="#1FD1C4"/>
+    </svg>
+    Pragnosys <span class="sub">VidyAI</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      <li class="hide-sm"><a href="#name">Name</a></li>
+      <li><a href="#model">Model</a></li>
+      <li class="hide-sm"><a href="#pillars">Pillars</a></li>
+      <li><a href="#engagement">Engagement</a></li>
+      <li><a href="#readiness">Readiness check</a></li>
+      <li><a href="yantra.html">Yantra</a></li>
+      <li><a href="pramana.html">Pramana</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-inner">
+    <div class="eyebrow">A Pragnosys initiative for academia</div>
+    <h1 id="h1"><span class="v">Vidy</span><span class="ai">AI</span></h1>
+    <p class="sub">Most engineering colleges already have an AI elective, a hackathon, and a few enthusiastic faculty. VidyAI is how Pragnosys helps an institution go further: AI literacy in every department, infrastructure sized to real use, governance that keeps it honest, and research output that proves it worked.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#readiness">Check your institution's AI readiness</a>
+      <a class="btn ghost" href="#model">See the VidyAI model</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NAME ================= -->
+<section class="sec" id="name" aria-labelledby="name-h">
+  <div class="wrap">
+    <h2 id="name-h">Why VidyAI</h2>
+    <p class="lede">The name is a deliberate pair, carried over from how Pragnosys itself is named: wisdom first, structure second.</p>
+
+    <div class="etym">
+      <div class="etym-row">
+        <div class="word">Vidya</div>
+        <p class="gloss"><strong>Vidya (विद्या)</strong> is Sanskrit for true knowledge &mdash; the kind that dissolves <em>avidya</em>, or ignorance, rather than information that is merely memorized, certified, or demoed once for a review panel.</p>
+      </div>
+      <div class="etym-row">
+        <div class="word">AI</div>
+        <p class="gloss"><strong>AI</strong> is the tooling: models, copilots, and agents. On its own it is neutral. Adopted without discernment, it is just a faster way to automate ignorance at scale.</p>
+      </div>
+    </div>
+
+    <p class="verdict">
+      <span>AI without Vidya is a faster way to be wrong.</span>
+      <span class="b">Vidya without AI is wisdom your students can't practice at scale.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= WHY NOW / GAP ================= -->
+<section class="sec dark" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h">The gap between an AI elective and an AI culture</h2>
+    <p class="lede">Most institutions already have pieces of this. What's usually missing is the connective tissue between them.</p>
+    <ul class="gaps">
+      <li><h3>One department owns AI</h3><p>AI stays inside CS/IT. Mechanical, civil, EEE, and chemical departments treat it as someone else's subject, even though their graduates will be judged on it too.</p></li>
+      <li><h3>Faculty learn tools, not judgment</h3><p>Workshops teach prompting. Few teach when to distrust an AI output, how to audit it, or when to escalate &mdash; the actual skill employers want.</p></li>
+      <li><h3>Usage runs ahead of policy</h3><p>Students already use AI for assignments and projects. Most institutions still don't have a usage, integrity, or data-handling policy that matches how it's really being used.</p></li>
+      <li><h3>Capstones use AI; research mostly doesn't</h3><p>AI shows up in final-year demos far more often than in funded research, journal publications, or patents &mdash; the outputs accreditation and rankings actually weigh.</p></li>
+      <li><h3>No single number tells you if it worked</h3><p>Spend on labs and workshops is real and visible. A defensible, repeatable measure of institutional AI maturity usually isn't.</p></li>
+      <li><h3>Leadership turns over, momentum resets</h3><p>A champion principal or HOD drives a wave of adoption, then moves on, and the next regime starts again from zero.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= MODEL ================= -->
+<section class="sec" id="model" aria-labelledby="model-h">
+  <div class="wrap">
+    <h2 id="model-h">The VidyAI model: five moves, one institution at a time</h2>
+    <p class="lede">Each engagement runs in this order, phase by phase and department by department, so the institution ends with a system, not a memory of a workshop.</p>
+    <ol class="steps">
+      <li class="step"><span class="dot" style="--c:#FFC15E">1</span><div class="body"><h3>Discover <small>AI Culture &amp; Readiness Audit</small></h3><p>We assess five lenses &mdash; faculty capability, curriculum coverage, infrastructure, student practice, and governance &mdash; and produce a single AI Readiness Index with a department-by-department map, not a generic score.</p></div></li>
+      <li class="step"><span class="dot" style="--c:#CDC77E">2</span><div class="body"><h3>Design <small>Roadmap &amp; charter</small></h3><p>With leadership, we co-create a curriculum integration plan that goes beyond one new elective, a responsible-AI and academic-integrity charter, an infrastructure plan sized to actual use, and a faculty capability framework with levels, not just certificates.</p></div></li>
+      <li class="step"><span class="dot" style="--c:#8CCB9E">3</span><div class="body"><h3>Deploy <small>Faculty Academy &amp; sprints</small></h3><p>We run a Faculty AI Academy (train-the-trainer, one champion per department), curriculum integration sprints department by department, and stand up an AI Innovation Lab &mdash; physical or virtual &mdash; plus a Student AI Fellows program.</p></div></li>
+      <li class="step"><span class="dot" style="--c:#4FCDB4">4</span><div class="body"><h3>Develop <small>Practice at scale</small></h3><p>We make it stick: industry-grounded capstones, research clusters with a publication and patent target per cohort, a mentor pipeline from fellows to faculty, and a continuous upskilling cadence instead of a one-time workshop.</p></div></li>
+      <li class="step"><span class="dot" style="--c:#1FD1C4">5</span><div class="body"><h3>Diffuse <small>Institutionalize</small></h3><p>We seat a standing AI governance board, publish a metrics dashboard, map outcomes to accreditation frameworks (NBA/NAAC/ABET-style), and run an annual re-audit that updates the Readiness Index &mdash; so it survives a change in leadership.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PILLARS ================= -->
+<section class="sec dark" id="pillars" aria-labelledby="pillars-h">
+  <div class="wrap">
+    <h2 id="pillars-h">Six pillars every VidyAI engagement touches</h2>
+    <p class="lede">A pilot may start with one or two of these. A full Partner engagement touches all six, because leaving one out is usually why earlier AI initiatives stalled.</p>
+    <ul class="pillars">
+      <li><div class="num">01</div><h3>Curriculum &amp; Pedagogy</h3><p>AI embedded across courses and years, in every engineering department &mdash; not quarantined to one elective in one semester.</p></li>
+      <li><div class="num">02</div><h3>Faculty Capability</h3><p>A leveled framework &mdash; Aware &rarr; Practitioner &rarr; Mentor &rarr; Architect &mdash; with a named, trained champion in every department.</p></li>
+      <li><div class="num">03</div><h3>Infrastructure &amp; Platforms</h3><p>Right-sized compute, licensed tooling, and a sandboxed environment that students and faculty can actually reach and afford to use.</p></li>
+      <li><div class="num">04</div><h3>Research &amp; Innovation</h3><p>Clusters with funding pathways and an explicit publication and patent target per cohort, not just demo-day projects.</p></li>
+      <li><div class="num">05</div><h3>Governance, Ethics &amp; Integrity</h3><p>A usage policy, academic-integrity rules that assume AI exists, and a standing review board &mdash; written down, not implied.</p></li>
+      <li><div class="num">06</div><h3>Industry &amp; Community Interface</h3><p>An advisory council, live problem statements from real employers, and a traceable pipeline from capstone to placement.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ENGAGEMENT ================= -->
+<section class="sec" id="engagement" aria-labelledby="engagement-h">
+  <div class="wrap">
+    <h2 id="engagement-h">Three ways to start</h2>
+    <p class="lede">You don't have to commit the whole institution on day one. Each tier is designed to earn the next one.</p>
+
+    <div class="bench">
+      <div class="tabs" role="tablist" aria-label="Engagement tiers">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><strong>Pilot</strong><span>One department, one semester</span></button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><strong>Partner</strong><span>Institution-wide, 12 months</span></button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><strong>Transform</strong><span>Multi-campus, ongoing</span></button>
+      </div>
+
+      <div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3>Pilot &mdash; prove it on one department</h3>
+          <p>Scope: one department or one cohort. Duration: 10&ndash;12 weeks. Built to produce a scoped, evidence-backed business case for going institution-wide, not just a feel-good workshop.</p>
+          <ul class="kv">
+            <li><b>Readiness snapshot</b> for the chosen department, using the same five lenses as a full audit.</li>
+            <li><b>One curriculum sprint</b> embedding AI into an existing course, co-taught with faculty.</li>
+            <li><b>Faculty cohort</b> of 10&ndash;15 trained to Practitioner level.</li>
+            <li><b>Working sandbox</b> students can use for real coursework, not a one-day demo.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <h3>Partner &mdash; every engineering department</h3>
+          <p>Scope: institution-wide. Duration: 12 months. This is where curriculum, faculty, infrastructure, research, governance, and industry ties move together instead of in isolation.</p>
+          <ul class="kv">
+            <li><b>Full Readiness Index</b> and department-by-department roadmap.</li>
+            <li><b>Faculty AI Academy</b> run for every department, not just the willing ones.</li>
+            <li><b>Governance charter</b> adopted and a review board seated.</li>
+            <li><b>2&ndash;3 research clusters</b> launched with publication/patent targets.</li>
+            <li><b>Public dashboard</b> tracking the Index and KPIs quarter over quarter.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <h3>Transform &mdash; multi-campus, self-sustaining</h3>
+          <p>Scope: a university system or group of campuses. Duration: 18&ndash;24 months, then ongoing. Built so the gains outlast any one principal, HOD, or vice-chancellor's tenure.</p>
+          <ul class="kv">
+            <li>Everything in Partner, run across every campus in the system.</li>
+            <li><b>Accreditation mapping</b> to NBA/NAAC/ABET-style outcome statements.</li>
+            <li><b>Cross-campus governance board</b> with shared policy and shared infrastructure.</li>
+            <li><b>Annual public maturity report</b> and a shared innovation-lab network.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOVERNANCE / ROLES ================= -->
+<section class="sec dark" id="governance" aria-labelledby="gov-h">
+  <div class="wrap">
+    <h2 id="gov-h">Who's in the room</h2>
+    <p class="lede">The model only works if these four groups are named people, not placeholders on a slide.</p>
+    <ul class="roles">
+      <li><h3>Steering Committee</h3><p>Institution leadership plus the Pragnosys VidyAI lead. Sets direction, owns the charter, reviews the Readiness Index every quarter.</p></li>
+      <li><h3>Faculty Champions</h3><p>One per department, trained first in the Academy. Responsible for that department's curriculum sprint and ongoing upskilling.</p></li>
+      <li><h3>Student AI Fellows</h3><p>Selected students who co-build sandbox projects, mentor peers, and surface how AI is actually being used day to day.</p></li>
+      <li><h3>Industry Advisory Council</h3><p>Supplies live problem statements for capstones, reviews outcomes, and gives direct feedback on graduate readiness.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= READINESS CALCULATOR ================= -->
+<section class="sec" id="readiness" aria-labelledby="readiness-h">
+  <div class="wrap">
+    <h2 id="readiness-h">Where does your institution stand today?</h2>
+    <p class="lede">This illustrative check mirrors the four lenses used in a real VidyAI audit. Move the sliders to estimate a starting point &mdash; nothing you enter leaves your browser, and the weights shown are for discussion, not a certified score.</p>
+
+    <div class="calc">
+      <div class="sliders">
+        <div class="sl">
+          <label for="fac">Faculty AI fluency <output id="facO">25%</output></label>
+          <small>Share of faculty, across all departments, comfortable teaching with or about AI</small>
+          <input class="plain" id="fac" type="range" min="0" max="100" value="25">
+        </div>
+        <div class="sl">
+          <label for="cur">Curriculum integration <output id="curO">15%</output></label>
+          <small>Share of courses, in any department, with embedded AI content</small>
+          <input class="plain" id="cur" type="range" min="0" max="100" value="15">
+        </div>
+        <div class="sl">
+          <label for="inf">Infrastructure &amp; tooling access <output id="infO">35%</output></label>
+          <small>Sandboxes, compute, and licensed tools students can actually reach</small>
+          <input class="plain" id="inf" type="range" min="0" max="100" value="35">
+        </div>
+        <div class="sl">
+          <label for="gov">Governance &amp; policy maturity <output id="govO">10%</output></label>
+          <small>Usage policy, academic-integrity rules, and a review board in place</small>
+          <input class="plain" id="gov" type="range" min="0" max="100" value="10">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="score"><span class="n" id="scoreN">24</span><span class="band" id="scoreBand">Nascent</span></div>
+        <div class="bar"><div class="fill" id="scoreFill"></div></div>
+        <div class="bar-key"><span>0</span><span>Readiness Index</span><span>100</span></div>
+        <p class="rec" id="scoreRec"></p>
+        <p class="note">Weighted: 35% faculty, 30% curriculum, 20% infrastructure, 15% governance &mdash; the mix we start most audits with, then recalibrate per institution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="sec dark" id="rollout" aria-labelledby="rollout-h">
+  <div class="wrap">
+    <h2 id="rollout-h">A sample 12-month Partner rollout</h2>
+    <p class="lede">Illustrative only &mdash; every engagement is re-sequenced against the Discover-phase findings for that institution.</p>
+    <ul class="timeline">
+      <li class="tl"><span class="q" style="--c:#FFC15E">Q1</span><h3>Discover + Design</h3><p>Audit complete, roadmap signed off by the Steering Committee, charter drafted.</p></li>
+      <li class="tl"><span class="q" style="--c:#8CCB9E">Q2</span><h3>Deploy, wave 1</h3><p>Faculty Academy cohort one, sandbox live, first two departments sprint their curriculum.</p></li>
+      <li class="tl"><span class="q" style="--c:#4FCDB4">Q3</span><h3>Deploy, wave 2 + Develop</h3><p>Remaining departments sprint, first research cluster launches, Student AI Fellows onboarded.</p></li>
+      <li class="tl"><span class="q" style="--c:#1FD1C4">Q4</span><h3>Diffuse</h3><p>Governance board seated, dashboard live, first annual Readiness Index published, scale decision made.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="sec" id="outcomes" aria-labelledby="outcomes-h">
+  <div class="wrap">
+    <h2 id="outcomes-h">What we track so "it worked" isn't an opinion</h2>
+    <p class="lede">Every engagement reports against the same KPI set, so progress is comparable across departments and across years.</p>
+    <ul class="kpis">
+      <li><b>Readiness Index movement</b>Quarter-over-quarter change in the composite score, by department.</li>
+      <li><b>Faculty certified, by level</b>Aware, Practitioner, Mentor, Architect &mdash; counted, not assumed.</li>
+      <li><b>Courses with embedded AI content</b>As a share of total courses offered, per department.</li>
+      <li><b>Capstones &amp; research using AI methods</b>Distinguished from capstones that merely call an API.</li>
+      <li><b>Publications &amp; patents from clusters</b>Tracked against the per-cohort target set at Design.</li>
+      <li><b>Industry-rated graduate readiness</b>Feedback from the Industry Advisory Council on actual hires.</li>
+      <li><b>Governance adoption status</b>Charter signed, board seated, policy published &mdash; yes/no, not aspirational.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Bring us your institution.</h2>
+    <p class="lede">Tell us where you're starting from. We'll reply with which tier fits and what the first ten weeks would look like.</p>
+    <form class="cform" id="cform" novalidate>
+      <div><label for="cn">Your name</label><input id="cn" name="name" autocomplete="name"></div>
+      <div><label for="ci">Institution</label><input id="ci" name="institution" autocomplete="organization"></div>
+      <div><label for="cr">Your role</label><input id="cr" name="role" placeholder="e.g. Principal, HOD, Dean"></div>
+      <div><label for="cf">Starting interest</label>
+        <select id="cf" name="focus">
+          <option>Pilot &mdash; one department</option>
+          <option>Partner &mdash; institution-wide</option>
+          <option>Transform &mdash; multi-campus</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="full"><label for="cm">What would success look like a year from now?</label><textarea id="cm" name="message"></textarea></div>
+      <button class="btn" type="submit">Draft my email</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html">Pragnosys VidyAI</a>
+    <span>Vidya + AI. Applied intelligence for academia.</span>
+    <span>&copy; <span id="yr">2026</span> Pragnosys</span>
+  </div>
+</footer>
+
+<script>
+const CONTACT_EMAIL = "hello@pragnosys.com";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ============ Tabs (engagement tiers) ============ */
+(function(){
+  const tabs=[...document.querySelectorAll('[role="tab"]')];
+  const panels=tabs.map(t=>document.getElementById(t.getAttribute("aria-controls")));
+  function select(i,focus){
+    tabs.forEach((t,j)=>{
+      t.setAttribute("aria-selected",j===i);
+      t.tabIndex=j===i?0:-1;
+      panels[j].hidden=j!==i;
+    });
+    if(focus)tabs[i].focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener("click",()=>select(i));
+    t.addEventListener("keydown",e=>{
+      const n=tabs.length;
+      if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();select((i+1)%n,true);}
+      else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();select((i-1+n)%n,true);}
+      else if(e.key==="Home"){e.preventDefault();select(0,true);}
+      else if(e.key==="End"){e.preventDefault();select(n-1,true);}
+    });
+  });
+})();
+
+/* ============ Readiness calculator ============ */
+(function(){
+  const fac=document.getElementById("fac"),cur=document.getElementById("cur"),inf=document.getElementById("inf"),gov=document.getElementById("gov");
+  const facO=document.getElementById("facO"),curO=document.getElementById("curO"),infO=document.getElementById("infO"),govO=document.getElementById("govO");
+  const scoreN=document.getElementById("scoreN"),scoreBand=document.getElementById("scoreBand"),scoreFill=document.getElementById("scoreFill"),scoreRec=document.getElementById("scoreRec");
+  const bands=[
+    {max:25,name:"Nascent",rec:"Start with a <strong>Pilot</strong> in your strongest department. Use the 10-12 week engagement to build the evidence base before asking for institution-wide budget."},
+    {max:50,name:"Emerging",rec:"A <strong>Pilot</strong> now, with a <strong>Partner</strong> roadmap drafted alongside it, gets you to institution-wide readiness fastest."},
+    {max:75,name:"Advancing",rec:"You're ready for a full <strong>Partner</strong> engagement: the gaps are specific enough to close department by department in one year."},
+    {max:101,name:"AI-native",rec:"Consider <strong>Transform</strong>: scale what's working across campuses, and move to an annual re-audit cadence."}
+  ];
+  function calc(){
+    const f=+fac.value,c=+cur.value,i=+inf.value,g=+gov.value;
+    facO.textContent=f+"%"; curO.textContent=c+"%"; infO.textContent=i+"%"; govO.textContent=g+"%";
+    const score=Math.round(f*.35+c*.30+i*.20+g*.15);
+    scoreN.textContent=score;
+    scoreFill.style.width=score+"%";
+    const band=bands.find(b=>score<b.max);
+    scoreBand.textContent=band.name;
+    scoreRec.innerHTML=band.rec;
+  }
+  [fac,cur,inf,gov].forEach(el=>el.addEventListener("input",calc));
+  calc();
+})();
+
+/* ============ Contact ============ */
+document.getElementById("cform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=document.getElementById("cn").value.trim();
+  const inst=document.getElementById("ci").value.trim();
+  const role=document.getElementById("cr").value.trim();
+  const f=document.getElementById("cf").value;
+  const m=document.getElementById("cm").value.trim();
+  const body="Hello Pragnosys VidyAI,\n\n"+(m||"We would like to talk about building an AI culture at our institution.")+
+    "\n\nInstitution: "+(inst||"(not provided)")+
+    "\nRole: "+(role||"(not provided)")+
+    "\nStarting interest: "+f+"\n"+(n?"\u2014 "+n:"");
+  window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("VidyAI for our institution")+"&body="+encodeURIComponent(body);
+  document.getElementById("status").textContent="Your email app should open with the draft. If it does not, write to "+CONTACT_EMAIL+".";
+});
+</script>
+</body>
+</html>
